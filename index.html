@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ернұр & Күмісжан - Шақыру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1.6;
+        }
+
+        /* Анимация үшін стильдер */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header-title {
+            font-size: 2.5rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .date-big {
+            font-size: 4rem;
+            margin: 20px 0;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            display: inline-block;
+            padding: 10px 40px;
+        }
+
+        .details {
+            font-size: 1.4rem;
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        .info-card {
+            background: #fdfdfd;
+            border: 1px solid #f0f0f0;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .map-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .footer {
+            margin-top: 80px;
+            font-size: 1.5rem;
+        }
+
+        .calendar {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="reveal">
+        <p style="letter-spacing: 4px; text-transform: uppercase;">Тойға шақыру</p>
+        <h1 class="header-title">Ернұр<br>&<br>Күмісжан</h1>
+        <div class="date-big">18.07.2026</div>
+    </div>
+
+    <div class="reveal info-card">
+        <p class="details">
+            Ақ тілекпен, ақ ниетпен, Ернұр мен Күмісжанның үйлену тойына арналған салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+        </p>
+    </div>
+
+    <div class="reveal">
+        <h2 style="font-weight: 300;">Той салтанаты:</h2>
+        <p style="font-size: 1.8rem;">Сағат 17:00-де</p>
+        
+        <div style="margin: 40px 0;">
+            <p><strong>Мекен-жайымыз:</strong></p>
+            <p>Семей қаласы, Мұхтар Әуезов 63<br>
+            «Жеті қазына» мейрамханасы</p>
+            <a href="https://yandex.kz/maps/-/CCU8F2C9TB" target="_blank" class="map-btn">КАРТАНЫ АШУ</a>
+        </div>
+    </div>
+
+    <div class="reveal footer">
+        <p>Құрметпен:<br><strong>Ернұр - Күмісжан</strong></p>
+    </div>
+</div>
+
+<script>
+    // Скролл жасағанда элементтердің шығуы
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+
+    window.addEventListener("scroll", reveal);
+    // Бірінші экранды бірден көрсету
+    window.onload = reveal;
+</script>
+
+</body>
+</html>
